@@ -48,7 +48,7 @@ def runScenario(net, scenario=SCENARIO, stop=None):
                 return
         else:
             time.sleep(max(0, delay))
-        action(net) 
+        action(net)
     info('\n*** [scenario] ferdig\n')
 
 

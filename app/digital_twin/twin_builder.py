@@ -1,6 +1,5 @@
 from mininet.net import Mininet
 from mininet.node import RemoteController, OVSSwitch
-from mininet.cli import CLI
 from mininet.log import setLogLevel, info
 from validate import validate, normalize
 import time
@@ -10,18 +9,13 @@ from traffic_mirror import read_flows, ingress_counters, RateMeter, TrafficMirro
 
 PHYS = "http://127.0.0.1:8080"
 TWIN = "http://127.0.0.1:8081"
-
 PREFIX = 8   # JSON-en har ingen nettmaske, Mininet bruker /8 som standard
-
-
-
-#leser inn json-fila
 
 #teller antall rutere/hosts i nettverket 
 def findNumberOfHosts(topology):
     return len(topology['hosts'])
 
-#henter switchen med riktig dpid, eller lager den hvis den ikke finnes ennå
+#henter switchen med riktig dpid
 def getSwitch(net, dpid):
     name = "ts%d" % int(dpid, 16)
     return net.get(name)
@@ -59,12 +53,10 @@ def buildNet(net, topology):
     net.addController( 'tc0', ip='127.0.0.1', port=6654 )
 
     info('*** Adding switches\n')
-    switch_by_dpid = {}
     switches = topology['switches']
     for switch in switches:
         dpid = int(switch['dpid'],16)
-        twin = net.addSwitch(f'ts{dpid}', dpid=switch['dpid'], protocols='OpenFlow13')
-        switch_by_dpid[dpid] = twin
+        net.addSwitch(f'ts{dpid}', dpid=switch['dpid'], protocols='OpenFlow13')
 
 
     info( '*** Adding hosts\n' )
@@ -72,7 +64,7 @@ def buildNet(net, topology):
     for i in range(findNumberOfHosts(topology)):
         createHost(net, hosts, i)
 
-    info('*** Adding links')
+    info('*** Adding links\n')
     seen_switch_links = set()
     for link in topology['links']:
         src = link["src"]

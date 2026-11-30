@@ -1,10 +1,10 @@
-import json
-import os
 import sys
 
 import requests
 
 BASE = 'http://127.0.0.1:8080'
+OFPPC_PORT_DOWN = 1    # port config-bit: porten er administrativt nede
+OFPPS_LINK_DOWN = 1    # port state-bit: ingen link
 
 def get(path, base=BASE):
     url = base + path
@@ -17,8 +17,7 @@ def get(path, base=BASE):
     r.raise_for_status()
     return r.json()
 
-OFPPC_PORT_DOWN = 1    # port config-bit: porten er administrativt nede
-OFPPS_LINK_DOWN = 1    # port state-bit: ingen link
+
 
 
 def downPorts(switches, base=BASE):

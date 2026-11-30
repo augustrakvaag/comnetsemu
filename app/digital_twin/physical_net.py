@@ -20,7 +20,7 @@ def createNet():
     info( '*** Adding switch\n' )
     s1 = net.addSwitch( 's1', protocols='OpenFlow13' )
     s2 = net.addSwitch( 's2', protocols='OpenFlow13' )
-    s3 = net.addSwitch( 's3', protocols='OpenFlow13' )
+    s3 = net.addSwitch( 's3', protocols='OpenFlow13' ) # Intentionally isolated
 
     info( '*** Creating links\n' )
     net.addLink( h1, s1 )
@@ -32,7 +32,7 @@ def createNet():
     net.start()
     net.pingAll()
 
-    #scenario!!!
+    #scenario
     stop = startScenario(net)    # endringene skjer i bakgrunnen
 
     info( '*** Running CLI\n' )
@@ -42,13 +42,6 @@ def createNet():
     info( '*** Stopping network\n' )
     net.stop()
 
-
-    
-
 if __name__ == '__main__':
     setLogLevel( 'info' )
     createNet()
-   
-
-
-    
