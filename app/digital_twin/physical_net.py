@@ -30,17 +30,17 @@ def createNet():
 
     info( '*** Starting network\n')
     net.start()
-    net.pingAll()
+    net.pingAll() # Controller can only see hosts that have sent data
 
     #scenario
-    stop = startScenario(net)    # endringene skjer i bakgrunnen
+    stop = startScenario(net)    # Change scenarios happen in the background
 
     info( '*** Running CLI\n' )
     CLI( net )
-    stop.set()                   # avbryt scenarioet hvis du går ut av CLI-en tidlig
+    stop.set()                   # Cancel scenarios if CLI is exited
 
     info( '*** Stopping network\n' )
-    net.stop()
+    net.stop() # Stop network to clean up when done
 
 if __name__ == '__main__':
     setLogLevel( 'info' )

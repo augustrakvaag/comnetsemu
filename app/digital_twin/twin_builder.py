@@ -9,20 +9,23 @@ from traffic_mirror import read_flows, ingress_counters, RateMeter, TrafficMirro
 
 PHYS = "http://127.0.0.1:8080"
 TWIN = "http://127.0.0.1:8081"
-PREFIX = 8   # JSON-en har ingen nettmaske, Mininet bruker /8 som standard
+PREFIX = 8   # The JSON has no netmask, mininet uses /8 as default
 
-#teller antall rutere/hosts i nettverket 
 def findNumberOfHosts(topology):
+    """Counts the number of hosts in the topology
+    """
     return len(topology['hosts'])
 
-#henter switchen med riktig dpid
 def getSwitch(net, dpid):
+    """Retrieves the switch with the given dpid
+    """
     name = "ts%d" % int(dpid, 16)
     return net.get(name)
 
 
-#her lages hver host/ruter med copiverdier
 def createHost(net, hosts, number):
+    """Creates a host from the topology and the number of the host
+    """
     h = hosts[number]
     port = h["port"]
 
@@ -39,18 +42,23 @@ def createHost(net, hosts, number):
 
 
 def newNet(topology):
+    """Builds and returns an empty mininet
+    """
     net = Mininet( controller=RemoteController, switch=OVSSwitch, autoSetMacs=True)
     try:
         buildNet(net, topology)
     except BaseException:
-        net.stop()          # fjern det som rakk aa bli laget, ellers blokkerer det neste bygg
+        net.stop()          # Clear the net on errors to not interfere with the rebuild
         raise
     return net
 
 
 def buildNet(net, topology):
+    """Copies a given topology
+    """
+
     info( '*** Adding controller\n' )
-    net.addController( 'tc0', ip='127.0.0.1', port=6654 )
+    net.addController( 'tc0', ip='127.0.0.1', port=6654 ) # Hardcoded values
 
     info('*** Adding switches\n')
     switches = topology['switches']
@@ -72,6 +80,7 @@ def buildNet(net, topology):
 
         src_dpid = int(src["dpid"], 16)
         dst_dpid = int(dst["dpid"], 16)
+        # The API returns every link twice, once in each direction. These lines avoid adding them twice
         link_key = frozenset([(src_dpid, int(src["port_no"], 16)), (dst_dpid, int(dst["port_no"], 16))])
         if link_key in seen_switch_links:
             continue
@@ -97,7 +106,7 @@ def main():
     mirror, phys_meter, twin_meter = TrafficMirror(network), RateMeter(), RateMeter()
     try:
         while True:
-            time.sleep(2)                          # 5 s is too slow for traffic
+            time.sleep(2)
             topology = fetchTopology()
             new = normalize(topology)
             if new != current:

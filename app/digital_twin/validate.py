@@ -2,6 +2,8 @@ import time
 from ryu_client import fetchTopology
 
 def normalize(topology):
+    """Normalizes a topology so it can be compared with other topologies
+    """
     def normalize_dpid(dpid):
         if dpid is None:
             return None
@@ -72,7 +74,7 @@ def normalize(topology):
     }
 
 def diff(phys, twin):
-    """Sammenlign fysisk og digital topologi og returner avvik."""
+    """Compare two topolgies and report differences"""
     mismatches = []
 
     physical_switches = set(phys.get("switches", []))
@@ -136,8 +138,9 @@ def diff(phys, twin):
 
     return mismatches
 
-#ferdig! returnerer True hvis det ikke er noe galt
 def report(mismatches):
+    """Prints mismatches and returns a bool of mismatches
+    """
     if mismatches:
         print("Topology mismatch:")
         for mismatch in mismatches:
@@ -152,12 +155,13 @@ def report(mismatches):
     return len(mismatches) == 0
 
 
-def validate(
+def validate():
+    """Combines normalize, diff and report
+    """
     physical_url="http://127.0.0.1:8080",
     twin_url="http://127.0.0.1:8081",
-    attempts=5,
-    delay=1.0,
-):
+    attempts=5
+    delay=1.0
     for _ in range(attempts):
         m = diff(normalize(fetchTopology(physical_url)), normalize(fetchTopology(twin_url)))
         if not m:
