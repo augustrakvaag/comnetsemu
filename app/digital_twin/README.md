@@ -21,8 +21,7 @@ digital_twin/
 ├── traffic_mirror.py  
 ├── twin_builder.py  
 ├── validate.py  
-├── viz.py  
-├── SWAGGYTWIN.md  
+├── README.md  
 └── .gitignore  
 ```
 

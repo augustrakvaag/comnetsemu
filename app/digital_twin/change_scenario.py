@@ -4,17 +4,17 @@ from mininet.log import info
 
 
 def linkDown(net):
-    info('\n*** [scenario] s1 <-> s2 ned\n')
+    info('\n*** [scenario] link s1 <-> s2 down\n')
     net.configLinkStatus('s1', 's2', 'down')
 
 
 def linkUp(net):
-    info('\n*** [scenario] s1 <-> s2 opp\n')
+    info('\n*** [scenario] link s1 <-> s2 up\n')
     net.configLinkStatus('s1', 's2', 'up')
 
 
 def addHost(net):
-    info('\n*** [scenario] legger til h4\n')
+    info('\n*** [scenario] Adding host h4\n')
     s1 = net.get('s1')
     h4 = net.addHost('h4', ip='10.0.0.4/8')
     link = net.addLink(h4, s1)
@@ -24,7 +24,7 @@ def addHost(net):
 
 
 def startTraffic(net):
-    info('\n*** [scenario] starter trafikk h1 -> h3, 1 Mbit/s i 60 s\n')
+    info('\n*** [scenario] Starting traffic h1 -> h3, 1 Mbit/s for 60 s\n')
     h1, h3 = net.get('h1', 'h3')
     h3.cmd('iperf -s -u > /dev/null 2>&1 &')
     h1.cmd('iperf -c %s -u -b 1M -t 60 > /dev/null 2>&1 &' % h3.IP())
@@ -49,7 +49,7 @@ def runScenario(net, scenario=SCENARIO, stop=None):
         else:
             time.sleep(max(0, delay))
         action(net)
-    info('\n*** [scenario] ferdig\n')
+    info('\n*** [scenario] Done\n')
 
 
 def startScenario(net, scenario=SCENARIO):
