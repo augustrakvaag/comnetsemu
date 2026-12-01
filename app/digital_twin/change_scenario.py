@@ -31,10 +31,10 @@ def startTraffic(net): #Testing traffic copying
 
 # (Seconds after start, function)
 SCENARIO = [
-    (10, linkDown),
-    (30, linkUp),
-    (50, addHost),
-    (70, startTraffic),
+    (30, linkDown),
+    (60, linkUp),
+    (90, addHost),
+    (120, startTraffic),
 ]
 
 def runScenario(net, scenario=SCENARIO, stop=None):
