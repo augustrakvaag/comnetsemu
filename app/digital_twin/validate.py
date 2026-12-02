@@ -158,9 +158,9 @@ def report(mismatches):
 def validate():
     """Combines normalize, diff and report
     """
-    physical_url="http://127.0.0.1:8080",
-    twin_url="http://127.0.0.1:8081",
-    attempts=5
+    physical_url = "http://127.0.0.1:8080"
+    twin_url = "http://127.0.0.1:8081"
+    attempts = 5
     delay=1.0
     for _ in range(attempts):
         m = diff(normalize(fetchTopology(physical_url)), normalize(fetchTopology(twin_url)))
